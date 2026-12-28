@@ -20,7 +20,8 @@ window.RJDB = (() => {
       showMediaStudio: true,
       showAiSection: true,
       vaultPinHash: null,
-      vaultAutoLockMin: 5
+      vaultAutoLockMin: 5,
+      extractorApiUrl: ''
     },
     searchHistory: [],
     browserHistory: [],

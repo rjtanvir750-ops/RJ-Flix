@@ -131,7 +131,8 @@ window.RJBrowser = (() => {
     document.getElementById('brExtBtn').onclick = () => {
       const t = currentTab();
       if (!t.url) return RJApp.toast('No URL loaded');
-      window.open(t.url, '_blank', 'noopener');
+      if (window.RJNative && window.RJNative.openExternal) window.RJNative.openExternal(t.url);
+      else window.open(t.url, '_blank', 'noopener');
     };
     document.getElementById('brQrBtn').onclick = () => {
       const t = currentTab();
@@ -148,9 +149,44 @@ window.RJBrowser = (() => {
     render();
   }
 
+  const sniffed = [];
+  function onNativeStream(url) {
+    if (!url || sniffed.includes(url)) return;
+    sniffed.unshift(url);
+    if (sniffed.length > 30) sniffed.pop();
+    const statusEl = document.getElementById('brStatus');
+    if (statusEl) {
+      statusEl.innerHTML = `🎬 <strong>${sniffed.length} real media stream(s) detected!</strong> <button class="btn-primary btn-sm" style="margin-left:6px;" onclick="RJBrowser.openDetectedStreams()">View</button>`;
+    }
+  }
+
+  function openDetectedStreams() {
+    let list = [...sniffed];
+    if (window.RJNative && window.RJNative.getDetectedStreams) {
+      try {
+        const nativeList = JSON.parse(window.RJNative.getDetectedStreams() || '[]');
+        list = [...new Set([...nativeList, ...list])];
+      } catch {}
+    }
+    const html = list.length ? list.map((u, i) => {
+      const ext = (u.match(/\.([a-z0-9]{2,5})(\?|$)/i) || [, 'mp4'])[1].toLowerCase();
+      return `
+        <div class="list-item">
+          <div class="list-item-icon">${ext === 'mp3' || ext === 'm4a' ? '🎵' : '🎬'}</div>
+          <div class="list-item-body">
+            <div class="list-item-title">Stream #${i + 1} <span class="tag">${ext.toUpperCase()}</span></div>
+            <div class="list-item-sub">${escapeHtml(u)}</div>
+          </div>
+          <button class="btn-primary btn-sm" onclick="RJDownloader.startRealDownload('${u.replace(/'/g, '')}', 'stream_${i + 1}', '${ext}'); RJApp.closeModal();">⬇</button>
+        </div>
+      `;
+    }).join('') : `<div class="muted">No media streams intercepted yet. Browse a page with video/audio and play it once.</div>`;
+    RJApp.openModal('Detected Media Streams', html);
+  }
+
   function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
 
-  return { init, render, navigate };
+  return { init, render, navigate, onNativeStream, openDetectedStreams };
 })();
