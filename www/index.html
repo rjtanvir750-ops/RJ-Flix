@@ -28,6 +28,7 @@
         <img src="./assets/logo/rj-flix-logo.svg" alt="RJ Flix" class="brand-logo-img" />
       </button>
       <div class="header-actions">
+        <button class="vip-btn" id="vipToggleBtn" aria-label="Toggle VIP Mode">👑 VIP</button>
         <button class="icon-btn" id="notifBtn" aria-label="Notifications">
           🔔
           <span class="badge-dot hidden" id="notifDot"></span>
@@ -47,14 +48,19 @@
           <button class="search-mini-btn" id="homeSearchBtn" title="Search">→</button>
         </div>
 
-        <div class="hero-card">
+        <!-- YouTube-Style Category Bar -->
+        <div class="chip-scroll" id="ytCatChips" style="margin-top:10px;"></div>
+
+        <!-- YouTube-Style Video Feed (Watch, Like, Comment, Quality, Download) -->
+        <div class="yt-feed" id="ytFeedList"></div>
+
+        <div class="hero-card" style="margin-top:16px; padding:16px 14px;">
           <div class="hero-badge">⚡ NO ADS • HYBRID WEB APK</div>
-          <h1 class="hero-title">RJ <span>Flix</span> Premium</h1>
+          <h1 class="hero-title" style="font-size:20px;">RJ <span>Flix</span> Premium</h1>
           <div class="hero-tagline" data-i18n="hero_tagline">Play • Download • Discover</div>
-          <div class="hero-sub" data-i18n="hero_sub">Zero Ads • Hybrid AMOLED Web APK • 34 Unified Modules</div>
-          <div class="hero-actions">
-            <button class="btn-primary" id="heroPlayerBtn">▶ <span data-i18n="open_player">Open Player</span></button>
-            <button class="btn-secondary" id="heroToolsBtn">🧰 34 Modules</button>
+          <div class="hero-actions" style="margin-top:10px;">
+            <button class="btn-primary btn-sm" id="heroPlayerBtn">▶ <span data-i18n="open_player">Open Player</span></button>
+            <button class="btn-secondary btn-sm" id="heroToolsBtn">🧰 34 Modules</button>
           </div>
         </div>
 
@@ -161,6 +167,14 @@
 
       <!-- 2. BROWSER VIEW -->
       <section class="view" id="view-browser">
+        <div class="chip-scroll" style="margin-bottom:8px;">
+          <button class="filter-pill" onclick="RJBrowser.openSmart('https://m.youtube.com')">▶️ YouTube</button>
+          <button class="filter-pill" onclick="RJBrowser.openSmart('https://m.facebook.com')">📘 Facebook</button>
+          <button class="filter-pill" onclick="RJBrowser.openSmart('https://www.instagram.com')">📸 Instagram</button>
+          <button class="filter-pill" onclick="RJBrowser.openSmart('https://x.com')">✖️ X / Twitter</button>
+          <button class="filter-pill" onclick="RJBrowser.openSmart('https://www.tiktok.com')">🎵 TikTok</button>
+          <button class="filter-pill" onclick="RJBrowser.openSmart('https://www.reddit.com')">👽 Reddit</button>
+        </div>
         <div class="browser-tabs" id="brTabs"></div>
         <div class="search-bar">
           <input type="text" id="brUrlInput" data-i18n-placeholder="browser_placeholder" placeholder="Enter URL or search query..." />
@@ -274,6 +288,7 @@
   <script src="./js/player.js"></script>
   <script src="./js/browser.js"></script>
   <script src="./js/downloader.js"></script>
+  <script src="./js/feed.js"></script>
   <script src="./js/tools.js"></script>
   <script src="./js/app.js"></script>
 </body>

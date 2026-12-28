@@ -1,6 +1,7 @@
 package com.rjflix.premium;
 
 import android.app.Activity;
+import android.app.Dialog;
 import android.app.DownloadManager;
 import android.content.ActivityNotFoundException;
 import android.content.ClipData;
@@ -17,7 +18,9 @@ import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
+import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
 import android.webkit.DownloadListener;
@@ -30,6 +33,8 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.Button;
+import android.widget.LinearLayout;
 import android.widget.Toast;
 
 import org.json.JSONArray;
@@ -177,6 +182,112 @@ public class MainActivity extends Activity {
         }
     }
 
+    private void showNativeBrowserDialog(String startUrl) {
+        final Dialog dlg = new Dialog(this, android.R.style.Theme_DeviceDefault_NoActionBar_Fullscreen);
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setBackgroundColor(Color.parseColor("#080A12"));
+
+        final WebView bw = new WebView(this);
+        LinearLayout.LayoutParams webLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f);
+        bw.setLayoutParams(webLp);
+        WebSettings bs = bw.getSettings();
+        bs.setJavaScriptEnabled(true);
+        bs.setDomStorageEnabled(true);
+        bs.setDatabaseEnabled(true);
+        bs.setMediaPlaybackRequiresUserGesture(false);
+        bs.setMixedContentMode(WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE);
+        bs.setLoadWithOverviewMode(true);
+        bs.setUseWideViewPort(true);
+        bs.setBuiltInZoomControls(true);
+        bs.setDisplayZoomControls(false);
+
+        bw.setWebViewClient(new WebViewClient() {
+            @Override
+            public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+                if (request != null && request.getUrl() != null) {
+                    String u = request.getUrl().toString();
+                    if ((u.startsWith("http://") || u.startsWith("https://"))
+                            && MEDIA_URL_PATTERN.matcher(u).find()
+                            && !u.contains("favicon")) {
+                        recordStream(u);
+                    }
+                }
+                return super.shouldInterceptRequest(view, request);
+            }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                super.onPageFinished(view, url);
+                view.evaluateJavascript(
+                        "(function(){try{document.querySelectorAll('video,video source,audio,audio source').forEach(function(el){if(el.src&&el.src.startsWith('http')){RJNative&&console.log(el.src);}});}catch(e){}})();",
+                        null
+                );
+            }
+        });
+        bw.setDownloadListener((url, ua, cd, mime, len) -> {
+            enqueueSystemDownload(url, URLUtil.guessFileName(url, cd, mime), mime);
+        });
+        bw.loadUrl(startUrl);
+
+        LinearLayout bar = new LinearLayout(this);
+        bar.setOrientation(LinearLayout.HORIZONTAL);
+        bar.setBackgroundColor(Color.parseColor("#10131E"));
+        bar.setPadding(12, 10, 12, 10);
+        bar.setGravity(Gravity.CENTER_VERTICAL);
+
+        Button btnBack = new Button(this);
+        btnBack.setText("←");
+        btnBack.setTextColor(Color.WHITE);
+        btnBack.setBackgroundColor(Color.parseColor("#1B2032"));
+        btnBack.setOnClickListener(v -> { if (bw.canGoBack()) bw.goBack(); else dlg.dismiss(); });
+
+        Button btnReload = new Button(this);
+        btnReload.setText("↻");
+        btnReload.setTextColor(Color.WHITE);
+        btnReload.setBackgroundColor(Color.parseColor("#1B2032"));
+        btnReload.setOnClickListener(v -> bw.reload());
+
+        Button btnDl = new Button(this);
+        btnDl.setText("⬇ Download / Analyze");
+        btnDl.setTextColor(Color.WHITE);
+        btnDl.setBackgroundColor(Color.parseColor("#8B5CF6"));
+        LinearLayout.LayoutParams dlLp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        dlLp.setMargins(10, 0, 10, 0);
+        btnDl.setLayoutParams(dlLp);
+        btnDl.setOnClickListener(v -> {
+            final String curUrl = bw.getUrl() != null ? bw.getUrl() : startUrl;
+            dlg.dismiss();
+            bw.destroy();
+            final String qUrl = JSONObject.quote(curUrl);
+            mainHandler.post(() -> {
+                if (webView != null) {
+                    webView.evaluateJavascript(
+                            "RJApp.switchView('downloads'); document.getElementById('dlUrlInput').value=" + qUrl + "; RJDownloader.analyzeUrl(" + qUrl + ");",
+                            null
+                    );
+                }
+            });
+        });
+
+        Button btnClose = new Button(this);
+        btnClose.setText("✕");
+        btnClose.setTextColor(Color.WHITE);
+        btnClose.setBackgroundColor(Color.parseColor("#FF4757"));
+        btnClose.setOnClickListener(v -> { dlg.dismiss(); bw.destroy(); });
+
+        bar.addView(btnBack);
+        bar.addView(btnReload);
+        bar.addView(btnDl);
+        bar.addView(btnClose);
+
+        root.addView(bw);
+        root.addView(bar);
+        dlg.setContentView(root);
+        dlg.show();
+    }
+
     private void showToast(final String msg) {
         mainHandler.post(() -> Toast.makeText(MainActivity.this, msg, Toast.LENGTH_SHORT).show());
     }
@@ -284,7 +395,12 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public String getVersion() {
-            return "1.0.1";
+            return "1.0.2";
+        }
+
+        @JavascriptInterface
+        public void openInAppBrowser(final String startUrl) {
+            mainHandler.post(() -> showNativeBrowserDialog(startUrl));
         }
 
         @JavascriptInterface

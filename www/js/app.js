@@ -66,6 +66,7 @@ window.RJApp = (() => {
     });
 
     document.getElementById('brandHomeBtn').onclick = () => switchView('home');
+    document.getElementById('vipToggleBtn')?.addEventListener('click', () => RJFeed.toggleVip());
     document.getElementById('notifBtn').onclick = () => openNotificationsModal();
     document.getElementById('settingsBtn').onclick = () => openSettingsModal();
     document.getElementById('heroPlayerBtn').onclick = () => RJPlayer.open('video');
@@ -134,6 +135,7 @@ window.RJApp = (() => {
   }
 
   function renderAll() {
+    if (window.RJFeed) RJFeed.render();
     renderHomeSections();
     renderLibrary();
     renderTools();
@@ -148,7 +150,7 @@ window.RJApp = (() => {
     const popGrid = document.getElementById('homePopularGrid');
     const popular = (data.platforms || []).filter((p) => p.popular).slice(0, 6);
     popGrid.innerHTML = popular.map((p) => `
-      <button class="platform-chip" onclick="RJBrowser.navigate('${p.url}'); RJApp.switchView('browser');">
+      <button class="platform-chip" onclick="RJBrowser.openSmart('${p.url}');">
         <span style="font-size:18px;">${p.icon}</span>
         <span>${p.name}</span>
       </button>

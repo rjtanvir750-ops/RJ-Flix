@@ -1,6 +1,6 @@
 {
   "name": "rj-flix",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "RJ Flix — Premium AMOLED Hybrid Android Web APK (Play • Download • Discover)",
   "private": true,
   "packageManager": "pnpm@9.0.0",

@@ -188,5 +188,17 @@ window.RJBrowser = (() => {
     return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
 
-  return { init, render, navigate, onNativeStream, openDetectedStreams };
+  function openSmart(raw) {
+    const url = normalizeUrl(raw);
+    if (!url) return;
+    RJDB.addBrowserHistory(url.replace(/^https?:\/\//, '').split('/')[0], url, false);
+    if (window.RJNative && typeof window.RJNative.openInAppBrowser === 'function') {
+      window.RJNative.openInAppBrowser(url);
+      return;
+    }
+    RJApp.switchView('browser');
+    navigate(url);
+  }
+
+  return { init, render, navigate, openSmart, onNativeStream, openDetectedStreams };
 })();

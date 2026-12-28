@@ -21,8 +21,13 @@ window.RJDB = (() => {
       showAiSection: true,
       vaultPinHash: null,
       vaultAutoLockMin: 5,
-      extractorApiUrl: ''
+      extractorApiUrl: '',
+      vipMode: false,
+      defaultQuality: '720p'
     },
+    comments: {},
+    likes: {},
+    customFeed: [],
     searchHistory: [],
     browserHistory: [],
     playbackHistory: [],
