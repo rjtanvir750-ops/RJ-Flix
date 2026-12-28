@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#080A12" />
+  <meta name="description" content="RJ Flix — Play • Download • Discover. Ad-free Hybrid Android Web APK." />
+  <title>RJ Flix — Premium Media Hub</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/icon-512.svg" />
+  <link rel="stylesheet" href="./css/theme.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/animation.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body>
+  <!-- Splash Screen -->
+  <div class="splash-overlay" id="splashScreen">
+    <img src="./assets/logo/rj-flix-logo.svg" alt="RJ Flix" class="splash-logo" />
+    <div style="font-size:12px; color:#9299AF; letter-spacing:2px; font-weight:600;">PLAY • DOWNLOAD • DISCOVER</div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <button class="brand-btn" id="brandHomeBtn" aria-label="RJ Flix Home">
+        <img src="./assets/logo/rj-flix-logo.svg" alt="RJ Flix" class="brand-logo-img" />
+      </button>
+      <div class="header-actions">
+        <button class="icon-btn" id="notifBtn" aria-label="Notifications">
+          🔔
+          <span class="badge-dot hidden" id="notifDot"></span>
+        </button>
+        <button class="icon-btn" id="settingsBtn" aria-label="Settings">⚙️</button>
+      </div>
+    </header>
+
+    <!-- Main Views -->
+    <main class="app-main">
+      <!-- 1. HOME VIEW -->
+      <section class="view active" id="view-home">
+        <div class="search-bar">
+          <span style="opacity:0.75;">🔍</span>
+          <input type="text" id="homeSearchInp" data-i18n-placeholder="search_placeholder" placeholder="Search or paste URL..." />
+          <button class="search-mini-btn" id="homeVoiceBtn" title="Voice Search">🎙</button>
+          <button class="search-mini-btn" id="homeSearchBtn" title="Search">→</button>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-badge">⚡ NO ADS • HYBRID WEB APK</div>
+          <h1 class="hero-title">RJ <span>Flix</span> Premium</h1>
+          <div class="hero-tagline" data-i18n="hero_tagline">Play • Download • Discover</div>
+          <div class="hero-sub" data-i18n="hero_sub">Zero Ads • Hybrid AMOLED Web APK • 34 Unified Modules</div>
+          <div class="hero-actions">
+            <button class="btn-primary" id="heroPlayerBtn">▶ <span data-i18n="open_player">Open Player</span></button>
+            <button class="btn-secondary" id="heroToolsBtn">🧰 34 Modules</button>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="quick_access">Quick Access</h2>
+        </div>
+        <div class="quick-grid">
+          <button class="quick-tile" data-qa="browser">
+            <div class="qt-icon">🌐</div>
+            <span data-i18n="qa_browser">Browser</span>
+          </button>
+          <button class="quick-tile" data-qa="downloader">
+            <div class="qt-icon">⬇️</div>
+            <span data-i18n="qa_download">Download</span>
+          </button>
+          <button class="quick-tile" data-qa="video_player">
+            <div class="qt-icon">🎬</div>
+            <span data-i18n="qa_video">Video</span>
+          </button>
+          <button class="quick-tile" data-qa="music_player">
+            <div class="qt-icon">🎵</div>
+            <span data-i18n="qa_music">Music</span>
+          </button>
+          <button class="quick-tile" data-qa="ai_dir">
+            <div class="qt-icon">🤖</div>
+            <span data-i18n="qa_ai">AI Tools</span>
+          </button>
+          <button class="quick-tile" data-qa="github_dir">
+            <div class="qt-icon">🐙</div>
+            <span data-i18n="qa_github">GitHub</span>
+          </button>
+          <button class="quick-tile" data-qa="file_manager">
+            <div class="qt-icon">📁</div>
+            <span data-i18n="qa_files">Files</span>
+          </button>
+          <button class="quick-tile" data-qa="vault">
+            <div class="qt-icon">🔐</div>
+            <span data-i18n="qa_vault">Vault</span>
+          </button>
+        </div>
+
+        <div id="homePopularWrap">
+          <div class="section-header">
+            <h2 class="section-title" data-i18n="popular_sites">Popular Websites</h2>
+            <button class="section-link" onclick="RJTools.openTool('platforms')" data-i18n="see_all">See All</button>
+          </div>
+          <div class="grid-3" id="homePopularGrid"></div>
+        </div>
+
+        <div id="homeContinueWrap">
+          <div class="section-header">
+            <h2 class="section-title" data-i18n="continue_watching">Continue Watching</h2>
+            <button class="section-link" onclick="RJApp.switchView('library')" data-i18n="see_all">See All</button>
+          </div>
+          <div class="card" id="homeContinueList"></div>
+        </div>
+
+        <div id="homeStudioWrap">
+          <div class="section-header">
+            <h2 class="section-title" data-i18n="media_studio">Media Studio</h2>
+            <button class="section-link" onclick="RJTools.openMediaStudio()" data-i18n="see_all">See All</button>
+          </div>
+          <div class="grid-2">
+            <button class="platform-chip" style="padding:12px;" onclick="RJTools.openMediaStudio()">
+              <span style="font-size:20px;">🖼️</span>
+              <div>
+                <div style="font-weight:700;">Image Converter</div>
+                <div class="muted" style="font-size:10.5px;">Compress, Resize, Rotate</div>
+              </div>
+            </button>
+            <button class="platform-chip" style="padding:12px;" onclick="RJTools.openTool('translate_ocr')">
+              <span style="font-size:20px;">🗣️</span>
+              <div>
+                <div style="font-weight:700;">Translate & Voice</div>
+                <div class="muted" style="font-size:10.5px;">EN ↔ BN • TTS / STT</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div id="homeAiWrap">
+          <div class="section-header">
+            <h2 class="section-title" data-i18n="ai_productivity">AI & Productivity</h2>
+            <button class="section-link" onclick="RJTools.openAiDirectory()" data-i18n="see_all">See All</button>
+          </div>
+          <div class="grid-2">
+            <button class="platform-chip" style="padding:12px;" onclick="RJTools.openTool('ai_assistant')">
+              <span style="font-size:20px;">✨</span>
+              <div>
+                <div style="font-weight:700;">AI Assistant Hub</div>
+                <div class="muted" style="font-size:10.5px;">Prompts & Local Chat</div>
+              </div>
+            </button>
+            <button class="platform-chip" style="padding:12px;" onclick="RJTools.openTool('vpn')">
+              <span style="font-size:20px;">🛡️</span>
+              <div>
+                <div style="font-weight:700;">VPN & DNS Shield</div>
+                <div class="muted" style="font-size:10.5px;">AdGuard, Quad9, WG</div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. BROWSER VIEW -->
+      <section class="view" id="view-browser">
+        <div class="browser-tabs" id="brTabs"></div>
+        <div class="search-bar">
+          <input type="text" id="brUrlInput" data-i18n-placeholder="browser_placeholder" placeholder="Enter URL or search query..." />
+          <button class="search-mini-btn" id="brGoBtn" title="Go">→</button>
+          <button class="search-mini-btn" id="brReloadBtn" title="Reload">↻</button>
+        </div>
+        <div class="form-row" style="margin-top:8px; flex-wrap:wrap;">
+          <button class="btn-secondary btn-sm" id="brIncognitoBtn">🕶️ Incognito</button>
+          <button class="btn-secondary btn-sm" id="brBookmarkBtn">🔖 Bookmark</button>
+          <button class="btn-secondary btn-sm" id="brDetectBtn">⬇️ Analyze URL</button>
+          <button class="btn-secondary btn-sm" id="brQrBtn">QR</button>
+          <button class="btn-secondary btn-sm" id="brExtBtn">↗ External</button>
+        </div>
+        <div class="muted" id="brStatus" style="margin-top:8px; font-size:11.5px;"></div>
+        <div class="browser-viewport" id="brViewport"></div>
+      </section>
+
+      <!-- 3. DOWNLOADS VIEW -->
+      <section class="view" id="view-downloads">
+        <h2 class="section-title" style="font-size:18px; margin-bottom:10px;" data-i18n="dl_title">Smart Downloader</h2>
+        <div class="card">
+          <div class="form-row">
+            <input class="input" id="dlUrlInput" data-i18n-placeholder="dl_paste_placeholder" placeholder="Paste direct video, audio, or file URL..." />
+            <button class="btn-secondary btn-sm" id="dlPasteBtn" title="Paste">📋</button>
+          </div>
+          <div class="form-row" style="margin-top:8px;">
+            <button class="btn-secondary" style="flex:1;" id="dlAnalyzeBtn" data-i18n="dl_analyze">Analyze</button>
+            <button class="btn-primary" style="flex:1;" id="dlAddBtn" data-i18n="dl_add">Add to Queue</button>
+          </div>
+          <div id="dlAnalyzeBox" style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border);">
+            <div class="muted">Paste any authorized media or file link to inspect it before downloading.</div>
+          </div>
+        </div>
+
+        <div class="section-header"><h3 class="section-title">Active Queue</h3></div>
+        <div id="dlQueueList"></div>
+
+        <div class="section-header"><h3 class="section-title">Download History</h3></div>
+        <div id="dlHistoryList"></div>
+      </section>
+
+      <!-- 4. LIBRARY VIEW -->
+      <section class="view" id="view-library">
+        <h2 class="section-title" style="font-size:18px; margin-bottom:10px;" data-i18n="lib_title">Media Library</h2>
+        <div class="seg-tabs" id="libSegTabs">
+          <button class="seg-tab active" data-lib="favourites">Favourites</button>
+          <button class="seg-tab" data-lib="playback">Playback</button>
+          <button class="seg-tab" data-lib="bookmarks">Bookmarks</button>
+          <button class="seg-tab" data-lib="history">Browser</button>
+        </div>
+        <div id="libContent"></div>
+      </section>
+
+      <!-- 5. TOOLS VIEW (ALL 34 MODULES) -->
+      <section class="view" id="view-tools">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h2 class="section-title" style="font-size:18px;" data-i18n="tools_title">All Tools Dashboard</h2>
+          <span class="tag" id="toolCountBadge">34 Modules</span>
+        </div>
+        <div class="search-bar" style="margin-bottom:10px;">
+          <span>🔍</span>
+          <input type="text" id="toolFilterInp" placeholder="Filter 34 deduplicated modules..." />
+        </div>
+        <div class="chip-scroll" id="toolCatChips" style="margin-bottom:12px;"></div>
+        <div class="tools-grid" id="toolsGrid"></div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Main Navigation">
+      <button class="nav-item active" data-view="home">
+        <span class="nav-icon">🏠</span>
+        <span data-i18n="nav_home">Home</span>
+      </button>
+      <button class="nav-item" data-view="browser">
+        <span class="nav-icon">🌐</span>
+        <span data-i18n="nav_browser">Browser</span>
+      </button>
+      <button class="nav-item" data-view="downloads">
+        <span class="nav-icon">⬇️</span>
+        <span data-i18n="nav_downloads">Downloads</span>
+      </button>
+      <button class="nav-item" data-view="library">
+        <span class="nav-icon">📚</span>
+        <span data-i18n="nav_library">Library</span>
+      </button>
+      <button class="nav-item" data-view="tools">
+        <span class="nav-icon">🧰</span>
+        <span data-i18n="nav_tools">Tools</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal Sheet -->
+  <div class="modal-overlay hidden" id="modalOverlay">
+    <div class="modal-sheet" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div class="modal-title" id="modalTitle">Modal</div>
+        <button class="icon-btn" id="modalCloseBtn" aria-label="Close">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toasts -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Scripts -->
+  <script src="./js/database.js"></script>
+  <script src="./js/i18n.js"></script>
+  <script src="./js/player.js"></script>
+  <script src="./js/browser.js"></script>
+  <script src="./js/downloader.js"></script>
+  <script src="./js/tools.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

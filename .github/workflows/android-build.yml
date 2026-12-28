@@ -1,0 +1,87 @@
+name: Build RJ Flix Android APK
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Build & Sign RJ-Flix.apk
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_SDK_ROOT:-${ANDROID_HOME}}"
+          BT=$(ls -d "$SDK/build-tools/"* | sort -V | tail -n 1)
+          PLATFORM=$(ls -d "$SDK/platforms/android-"* | sort -V | tail -n 1)
+          ANDROID_JAR="$PLATFORM/android.jar"
+
+          echo "Using build-tools: $BT"
+          echo "Using platform: $PLATFORM"
+
+          BUILD_DIR="$RUNNER_TEMP/rjflix_build"
+          rm -rf "$BUILD_DIR"
+          mkdir -p "$BUILD_DIR/gen" "$BUILD_DIR/classes" "$BUILD_DIR/dex" "$BUILD_DIR/assets/www" dist
+
+          cp -r www/* "$BUILD_DIR/assets/www/"
+          "$BT/aapt2" compile --dir native-apk/res -o "$BUILD_DIR/res.zip"
+          "$BT/aapt2" link \
+            -I "$ANDROID_JAR" \
+            --manifest native-apk/AndroidManifest.xml \
+            --java "$BUILD_DIR/gen" \
+            -A "$BUILD_DIR/assets" \
+            -o "$BUILD_DIR/unsigned.apk" \
+            "$BUILD_DIR/res.zip" \
+            --auto-add-overlay
+
+          javac -source 11 -target 11 \
+            -classpath "$ANDROID_JAR" \
+            -d "$BUILD_DIR/classes" \
+            "$BUILD_DIR/gen/com/rjflix/premium/R.java" \
+            native-apk/src/com/rjflix/premium/MainActivity.java
+
+          "$BT/d8" --lib "$ANDROID_JAR" --min-api 26 --output "$BUILD_DIR/dex" $(find "$BUILD_DIR/classes" -name '*.class')
+          (cd "$BUILD_DIR/dex" && zip -q "$BUILD_DIR/unsigned.apk" classes.dex)
+
+          "$BT/zipalign" -f 4 "$BUILD_DIR/unsigned.apk" "$BUILD_DIR/aligned.apk"
+
+          keytool -genkeypair -v \
+            -keystore "$BUILD_DIR/rjflix.keystore" \
+            -storepass rjflix123 \
+            -keypass rjflix123 \
+            -alias rjflix \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -dname "CN=RJ Flix, OU=Mobile, O=RJ Flix Team, C=BD" >/dev/null 2>&1
+
+          "$BT/apksigner" sign \
+            --ks "$BUILD_DIR/rjflix.keystore" \
+            --ks-pass pass:rjflix123 \
+            --key-pass pass:rjflix123 \
+            --ks-key-alias rjflix \
+            --out dist/RJ-Flix.apk \
+            "$BUILD_DIR/aligned.apk"
+
+          "$BT/apksigner" verify --print-certs dist/RJ-Flix.apk
+          ls -lh dist/RJ-Flix.apk
+
+      - name: Upload RJ-Flix.apk artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: RJ-Flix-APK
+          path: dist/RJ-Flix.apk

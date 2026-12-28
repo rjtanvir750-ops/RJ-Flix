@@ -1,0 +1,19 @@
+{
+  "name": "RJ Flix — Premium Media Hub",
+  "short_name": "RJ Flix",
+  "description": "Play • Download • Discover — Ad-free hybrid AMOLED media, browser, AI & productivity hub.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#080A12",
+  "theme_color": "#080A12",
+  "categories": ["entertainment", "utilities", "productivity"],
+  "icons": [
+    {
+      "src": "./assets/icons/icon-512.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

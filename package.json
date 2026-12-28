@@ -1,0 +1,21 @@
+{
+  "name": "rj-flix",
+  "version": "1.0.0",
+  "description": "RJ Flix — Premium AMOLED Hybrid Android Web APK (Play • Download • Discover)",
+  "private": true,
+  "packageManager": "pnpm@9.0.0",
+  "scripts": {
+    "dev": "npx serve www -l 5173",
+    "build": "node -e \"console.log('Web assets ready in www/ — no bundler required.')\"",
+    "cap:init": "cap init \"RJ Flix\" com.rjflix.premium --web-dir www",
+    "cap:sync": "cap sync android",
+    "cap:open": "cap open android"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/cli": "^6.2.0"
+  }
+}

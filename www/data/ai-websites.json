@@ -1,0 +1,14 @@
+[
+  { "id": "ai-gemini", "name": "Google Gemini", "url": "https://gemini.google.com", "category": "Chatbot", "price": "Freemium", "icon": "✨", "desc": "Multimodal AI assistant for writing, coding, reasoning, and media analysis.", "rating": 4.9, "featured": true },
+  { "id": "ai-chatgpt", "name": "ChatGPT", "url": "https://chatgpt.com", "category": "Chatbot", "price": "Freemium", "icon": "💬", "desc": "Conversational AI assistant for tasks, research, and brainstorming.", "rating": 4.8, "featured": true },
+  { "id": "ai-claude", "name": "Claude", "url": "https://claude.ai", "category": "Chatbot", "price": "Freemium", "icon": "🧠", "desc": "Thoughtful AI for long-context analysis, writing, and software engineering.", "rating": 4.8, "featured": true },
+  { "id": "ai-perplexity", "name": "Perplexity", "url": "https://www.perplexity.ai", "category": "Research", "price": "Freemium", "icon": "🔎", "desc": "AI answer engine with live cited web search results.", "rating": 4.7, "featured": true },
+  { "id": "ai-hf", "name": "Hugging Face", "url": "https://huggingface.co", "category": "Models", "price": "Free", "icon": "🤗", "desc": "Open-source hub for AI models, datasets, and interactive Spaces.", "rating": 4.9, "featured": true },
+  { "id": "ai-ideogram", "name": "Ideogram", "url": "https://ideogram.ai", "category": "Image", "price": "Freemium", "icon": "🎨", "desc": "AI image generator known for crisp typography and posters.", "rating": 4.6, "featured": false },
+  { "id": "ai-runway", "name": "Runway", "url": "https://runwayml.com", "category": "Video", "price": "Freemium", "icon": "🎥", "desc": "Creative suite for generative AI video editing and motion synthesis.", "rating": 4.6, "featured": false },
+  { "id": "ai-elevenlabs", "name": "ElevenLabs", "url": "https://elevenlabs.io", "category": "Audio", "price": "Freemium", "icon": "🎙️", "desc": "High-quality AI voice generation, narration, and audio tools.", "rating": 4.7, "featured": false },
+  { "id": "ai-suno", "name": "Suno", "url": "https://suno.com", "category": "Audio", "price": "Freemium", "icon": "🎶", "desc": "Create full songs and instrumental tracks from text prompts.", "rating": 4.7, "featured": false },
+  { "id": "ai-github-copilot", "name": "GitHub Copilot", "url": "https://github.com/features/copilot", "category": "Coding", "price": "Freemium", "icon": "💻", "desc": "AI pair programmer integrated across code editors and GitHub.", "rating": 4.8, "featured": false },
+  { "id": "ai-deepl", "name": "DeepL", "url": "https://www.deepl.com", "category": "Translation", "price": "Freemium", "icon": "🌐", "desc": "Natural-sounding neural machine translation for documents and text.", "rating": 4.7, "featured": false },
+  { "id": "ai-grammarly", "name": "Grammarly", "url": "https://www.grammarly.com", "category": "Writing", "price": "Freemium", "icon": "✍️", "desc": "Grammar, tone, and clarity assistant for everyday writing.", "rating": 4.6, "featured": false }
+]

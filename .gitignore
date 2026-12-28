@@ -1,0 +1,6 @@
+node_modules/
+dist/
+*.apk
+*.idsig
+native-apk/*.keystore
+.DS_Store

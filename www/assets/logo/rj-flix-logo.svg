@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 60" width="240" height="60" role="img" aria-label="RJ Flix Premium">
+  <defs>
+    <linearGradient id="rjGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="50%" stop-color="#387BFF"/>
+      <stop offset="100%" stop-color="#00D9FF"/>
+    </linearGradient>
+    <linearGradient id="textGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#00D9FF"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="8" width="44" height="44" rx="14" fill="url(#rjGrad)"/>
+  <path d="M21 19.5L36.5 30L21 40.5V19.5Z" fill="#FFFFFF"/>
+  <text x="60" y="34" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="27" font-weight="800" fill="#FFFFFF" letter-spacing="-0.5">RJ</text>
+  <text x="99" y="34" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="27" font-weight="800" fill="url(#textGrad)" letter-spacing="-0.5">Flix</text>
+  <text x="61" y="49" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#9299AF" letter-spacing="4.2">PREMIUM</text>
+</svg>

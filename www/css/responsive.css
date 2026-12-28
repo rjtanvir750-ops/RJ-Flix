@@ -1,0 +1,23 @@
+@media (min-width: 600px) {
+  body {
+    background: #04050A;
+  }
+  .app-shell {
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    box-shadow: 0 0 80px rgba(0, 0, 0, 0.7);
+  }
+}
+
+@media (max-width: 360px) {
+  .quick-grid {
+    gap: 7px;
+  }
+  .quick-tile {
+    padding: 10px 4px;
+    font-size: 10.5px;
+  }
+  .tools-grid {
+    grid-template-columns: 1fr;
+  }
+}

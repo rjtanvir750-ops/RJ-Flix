@@ -1,0 +1,47 @@
+@keyframes viewEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sheetUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes eqPulse {
+  0%, 100% { height: 4px; }
+  50% { height: 18px; }
+}
+
+@keyframes splashGlow {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(139, 92, 246, 0.45)); }
+  50% { transform: scale(1.04); filter: drop-shadow(0 0 22px rgba(0, 217, 255, 0.65)); }
+}
+
+.splash-logo {
+  height: 54px;
+  animation: splashGlow 1.5s infinite ease-in-out;
+}

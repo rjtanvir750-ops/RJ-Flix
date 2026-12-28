@@ -1,0 +1,23 @@
+{
+  "appName": "RJ Flix",
+  "packageName": "com.rjflix.premium",
+  "versionName": "1.0.0",
+  "versionCode": 1000000,
+  "apkFileName": "RJ-Flix.apk",
+  "tagline": "Play • Download • Discover",
+  "developer": "RJ Flix Team",
+  "ads": false,
+  "minAndroid": "8.0",
+  "releaseNotes": [
+    "Initial RJ Flix Premium AMOLED Dark release (v1.0.0)",
+    "34 unified, deduplicated feature modules",
+    "Hybrid Web APK architecture with Capacitor & PWA support",
+    "English default UI with live Bangla language toggle",
+    "Built-in Smart Browser, Downloader, Player, Media Studio, AI & GitHub Directories, Private Vault, VPN/DNS Manager"
+  ],
+  "downloads": {
+    "universal": "https://github.com/rjtanvir750-ops/RJ-Flix/releases/latest/download/RJ-Flix.apk",
+    "arm64": "https://github.com/rjtanvir750-ops/RJ-Flix/releases/latest/download/RJ-Flix.apk",
+    "armv7": "https://github.com/rjtanvir750-ops/RJ-Flix/releases/latest/download/RJ-Flix.apk"
+  }
+}
